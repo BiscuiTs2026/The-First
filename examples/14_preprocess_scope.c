@@ -10,7 +10,10 @@
 
 #define PI 3.14159              /* 不带参宏：预处理时做纯文本替换 */
 #define SQUARE(x) ((x) * (x))   /* 带参宏：每个参数、整体都要加括号 */
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
+static inline int maxInt(int a, int b)  /* 函数只求值一次参数，避免宏的副作用陷阱 */
+{
+    return a > b ? a : b;
+}
 
 int g = 100;                    /* 全局变量：定义在函数外，本文件各函数可见 */
 
@@ -28,7 +31,7 @@ int main(void)
     printf("SQUARE(5) = %d\n", SQUARE(5));             /* 25 */
     printf("SQUARE(2+3) = %d（宏有括号才正确；没括号会被替换成 2+3*2+3=11）\n",
            SQUARE(2 + 3));                              /* ((2+3)*(2+3)) = 25 */
-    printf("MAX(8,6) = %d\n", MAX(8, 6));              /* 8 */
+    printf("maxInt(8,6) = %d\n", maxInt(8, 6));        /* 8 */
 
     /* 局部变量与全局变量同名时，局部在作用域内“遮蔽”全局 */
     int g = 5;

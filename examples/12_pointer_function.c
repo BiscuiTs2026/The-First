@@ -42,6 +42,11 @@ void swap(int *x, int *y)
 /* 遍历数组，把最小值、最大值通过指针“写回”主调函数的变量 */
 void getMinMax(int a[], int n, int *pmin, int *pmax)
 {
+    if (pmin == NULL || pmax == NULL) return;
+    if (a == NULL || n <= 0) {       /* 空数组没有最小值和最大值，约定写回 0 */
+        *pmin = *pmax = 0;
+        return;
+    }
     *pmin = a[0];
     *pmax = a[0];
     for (int i = 1; i < n; i++) {

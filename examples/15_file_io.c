@@ -36,7 +36,8 @@ int main(void)
     int score, sum = 0, count = 0, max = -1;
     /* 用 fscanf 的返回值（成功读取的数据项个数）控制循环，
        比直接用 feof 判断更稳妥，可避免多读一次 */
-    while (fscanf(fr, "%s %d", name, &score) == 2) {
+    /* 限定字符串宽度：name 最多容纳 19 个字符和结尾的 '\0'，防止越界写入 */
+    while (fscanf(fr, "%19s %d", name, &score) == 2) {
         printf("读到：%s\t%d\n", name, score);
         sum += score;
         count++;
