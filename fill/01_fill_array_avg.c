@@ -13,6 +13,7 @@
 double average(int a[], int n)
 {
     int sum = 0, i;
+    if (a == NULL || n <= 0) return 0.0;  /* 无有效数据时避免除零和空指针访问 */
     for (i = 0; i < n; i++)    /* 【空1】n：遍历 n 个元素，合法下标 0~n-1 */
         sum = sum + a[i];      /* 【空2】a[i]：把当前元素累加进 sum */
     return (double)sum / n;    /* 【空3】n：总和÷个数；(double) 防止整数除法丢小数 */

@@ -48,7 +48,7 @@ int main(void)
 int isPrime(int n)
 {
     if (n < 2) return 0;
-    for (int i = 2; i * i <= n; i++)   /* 只需试除到根号 n */
+    for (int i = 2; i <= n / i; i++)     /* 等价于试除到根号 n，且避免 i*i 整数溢出 */
         if (n % i == 0) return 0;      /* 能整除说明有别的因子，不是素数 */
     return 1;
 }

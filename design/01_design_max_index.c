@@ -13,7 +13,13 @@
 
 int findMax(int a[], int n, int *pos)
 {
-    int max = a[0], i;
+    int max, i;
+    if (pos == NULL) return 0;
+    if (a == NULL || n <= 0) {       /* 无有效数据时用下标 -1 表示失败 */
+        *pos = -1;
+        return 0;
+    }
+    max = a[0];
     *pos = 0;
     for (i = 1; i < n; i++) {
         if (a[i] > max) {      /* 严格大于，保留第一次出现的下标 */
